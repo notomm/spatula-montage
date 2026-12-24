@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Tommaso Monaco and the Kitchen Suite contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Montage for Spatula: a workspace for editing videos and cartoons. Editor only: nothing here is exported (docs/PLUGINS.md).
+import { setupDocs } from './docs.js';
 import { H, loadHost, el, esc, on, emit } from './host.js';
 import { M, ST, edit, editM, clip, newClip, freeTrack, carve, select, selected, kindOf, end, length, frame, only, targetOf, openGap, clearRange, range, mark } from './model.js';
 import { addMedia, kindOfFile, forgetAll, relink, isMissing } from './media.js';
@@ -104,11 +105,11 @@ function keys(e) {
 }
 
 export async function activate(api) {
-  await loadHost(api); document.head.append(Object.assign(document.createElement('style'), { textContent: CSS })); const store = document.querySelector('#panelStore'), pnl = (id) => { const d = el(`<div class="pnl" data-panel="${id}"></div>`); store.append(d); return d; }, Y = H.layout;
-  Y.EDITORS.montage = T('ws'); Y.registerPanel('montage-src', { title: T('p_src'), icon: 'monitor', editors: ['montage'], doc: '' }); Y.registerPanel('montage-bin', { title: T('p_bin'), icon: 'film', editors: ['montage'], doc: '' }); Y.registerPanel('montage-clip', { title: T('p_clip'), icon: 'sliders-horizontal', editors: ['montage'], doc: '' }); Y.registerPanel('montage-time', { title: T('p_time'), icon: 'timeline', editors: ['montage'], doc: '' });
+  await loadHost(api); document.head.append(Object.assign(document.createElement('style'), { textContent: CSS })); const store = document.querySelector('#panelStore'), pnl = (id, doc) => { const d = el(`<div class="pnl" data-panel="${id}" data-doc="spatula-montage:${doc}"></div>`); store.append(d); return d; }, Y = H.layout;
+  Y.EDITORS.montage = T('ws'); Y.registerPanel('montage-src', { title: T('p_src'), icon: 'monitor', editors: ['montage'], doc: 'spatula-montage:source' }); Y.registerPanel('montage-bin', { title: T('p_bin'), icon: 'film', editors: ['montage'], doc: 'spatula-montage:project' }); Y.registerPanel('montage-clip', { title: T('p_clip'), icon: 'sliders-horizontal', editors: ['montage'], doc: 'spatula-montage:effects' }); Y.registerPanel('montage-time', { title: T('p_time'), icon: 'timeline', editors: ['montage'], doc: 'spatula-montage:timeline' });
   if (H.ui.SET.montage_ui !== 2) { const l = { ...(H.ui.SET.layouts || {}) }; delete l.montage; await H.ui.setSetting('layouts', l); await H.ui.setSetting('montage_ui', 2); }   // panels saved by version 1.0 would keep the old arrangement
-  const g = (...tabs) => ({ tabs, act: tabs[0], size: 1 }); Y.registerWorkspace({ id: 'montage', name: T('ws'), editor: 'montage', doc: '', desc: T('ws_tip') }, () => ({ L: { w: 560, groups: [g('montage-src', 'montage-clip')] }, R: { w: 300, groups: [] }, B: { h: Math.round(innerHeight * 0.44), groups: [{ ...g('montage-bin', 'assets', 'kits', 'history'), size: 1 }, { ...g('montage-time'), size: 2.6 }] }, F: [], hide: {} }));
-  const ed = el('<section id="montageEd"></section>'); document.querySelector('.centre-row').append(ed); createPanels(pnl('montage-bin'), pnl('montage-clip'), A); createTimeline(pnl('montage-time'), A); createSource(pnl('montage-src'), A); createMonitor(ed, A);
+  const g = (...tabs) => ({ tabs, act: tabs[0], size: 1 }); Y.registerWorkspace({ id: 'montage', name: T('ws'), editor: 'montage', doc: 'spatula-montage:welcome', desc: T('ws_tip') }, () => ({ L: { w: 560, groups: [g('montage-src', 'montage-clip')] }, R: { w: 300, groups: [] }, B: { h: Math.round(innerHeight * 0.44), groups: [{ ...g('montage-bin', 'assets', 'kits', 'history'), size: 1 }, { ...g('montage-time'), size: 2.6 }] }, F: [], hide: {} }));
+  const ed = el('<section id="montageEd" data-doc="spatula-montage:program"></section>'); document.querySelector('.centre-row').append(ed); createPanels(pnl('montage-bin', 'project'), pnl('montage-clip', 'effects'), A); createTimeline(pnl('montage-time', 'timeline'), A); createSource(pnl('montage-src', 'source'), A); createMonitor(ed, A);
   const all = () => { drawTimeline(); drawBar(); drawBin(); drawClip(); redraw(); }; let was = false, hostHint = ''; const foot = document.querySelector('footer');
   new MutationObserver(() => { if (active() && hostHint && foot.textContent === hostHint) foot.textContent = T('foot'); }).observe(foot, { childList: true, characterData: true, subtree: true });   // our shortcuts, not the viewport's
   // Source and Program share the width as a part of the window, wider than Spatula's own docks go
@@ -125,5 +126,7 @@ export async function activate(api) {
   for (const ev of ['instance', 'theme']) H.doc.on(ev, () => active() && all());   // a model finished loading; the colours changed
   await detectPan(); Y.renderTabs(Y.currentWs(), document.body.classList.contains('themews'));
   if (H.ui.SET.montage_open || H.P.doc?.session?.workspace === 'montage') document.querySelector('#wsTabs [data-wsid="montage"]')?.click();   // plug-ins load after Spatula has chosen a workspace
+  A.docs = setupDocs({ id: 'spatula-montage', title: T('manual'), host: T('host_manual'), hostDoc: 'start', open: H.ui.openDocs, active, help: '#helpBtn' });
+  api.addMenuItem(T('manual'), () => A.docs());
   api.addMenuItem(T('menu'), () => document.querySelector('#wsTabs [data-wsid="montage"]')?.click());
 }

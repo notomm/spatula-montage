@@ -1,42 +1,88 @@
-# Montage: video and cartoon editing for Spatula
+<div align="center">
 
-Adds a **Montage** workspace to Spatula: a timeline for footage, pictures, sounds, rigged characters and Director cutscenes. English and Italian. GPL-3.0-or-later.
+<img src="docs/img/icon.png" width="104" alt="Spatula">
 
-**Install:** Preferences ▸ Plug-ins ▸ Install (this folder or `spatula-montage.zip`), turn it on, reload Spatula, open the **Montage** tab.
+# Montage
+
+**Edit videos and cartoons, inside Spatula.**<br>
+Footage, sounds and your own rigged characters on one timeline.
+
+[![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0--or--later-bfa226?style=flat-square)](LICENSE)
+![Version](https://img.shields.io/badge/version-1.0.0-bfa226?style=flat-square)
+![For Spatula](https://img.shields.io/badge/for-Spatula%201.0.0--beta.2%20or%20newer-555?style=flat-square)
+![Languages](https://img.shields.io/badge/languages-English%20·%20Italiano-555?style=flat-square)
+
+<a href="docs/Montage%20Manual.pdf"><img src="https://img.shields.io/badge/Read-the%20manual-bfa226?style=for-the-badge" alt="Read the manual"></a>
+&nbsp;
+<a href="https://github.com/notomm/kitchen-suite"><img src="https://img.shields.io/badge/Get-Kitchen%20Suite-333?style=for-the-badge" alt="Get Kitchen Suite"></a>
+
+<br>
+
+<img src="docs/img/main.jpg" alt="Montage with a small cartoon">
+
+</div>
+
+<br>
+
+> [!NOTE]
+> An official plug-in for **Spatula**, part of [Kitchen Suite](https://github.com/notomm/kitchen-suite): free, open tools for making
+> games. The suite is in open beta, so expect rough edges and please [tell us what breaks](https://github.com/notomm/spatula-montage/issues).
 
 ## What it does
 
-The panels are arranged as in Premiere Pro's Editing workspace. Drag their tabs or edges to change that; Workspace ▸ Reset brings it back.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-| Where | Panel | For |
-|---|---|---|
-| Top left | **Source** | Look at one item, mark In and Out, then insert or overwrite it on the timeline. |
-| | **Effect Controls** | Motion, opacity, volume, time, character and Pan, with a stopwatch and a key lane for each property. |
-| Top right | **Program** | The montage at the playhead, with handles. In and Out here limit the render. |
-| Bottom left | **Project** | *Files*, *Cast* (characters, animations, cutscenes) and *Renders*, as a list or as icons. |
-| Bottom | **Timeline** | Tools, tracks with target / lock / hide / mute / solo, and level meters. |
+### A real editing workspace
+Source and Program monitors, a timeline with tracks and level meters, trimming, ripple, slip and razor. The shortcuts are the ones you know from Premiere Pro.
+</td>
+<td width="50%" valign="top">
 
-**Shortcuts:** V Selection, A Track Select, B Ripple Edit, C Razor, Y Slip, H Hand, Z Zoom · Space, K, L play · I O mark, Shift+I O go to, X mark the clip, Alt+X clear · `,` insert, `.` overwrite, `;` lift, `'` extract · Ctrl+K split, Del, Shift+Del ripple delete · ↑ ↓ previous / next cut · `+` `-` `\` zoom · S snap · Ctrl+I import, Ctrl+M render. Space, I, O and the arrows act on the monitor with the outline.
+### Your characters are clips
+Drag a character's animation onto the footage, move it like a picture, and let its mouth follow a voice. Director cutscenes work too.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/img/source.jpg" alt="A real editing workspace"></td>
+<td width="50%" valign="top"><img src="docs/img/cast.jpg" alt="Your characters are clips"></td>
+</tr>
+</table>
 
-- **Cartoons:** drag a character's animation from *Cast* onto the footage. Dropped `.skit` kits and `.sanim` packs go through Spatula's own importer. **Lip-sync** makes the mouth follow the voice below it; the character needs mouth pictures or face shapes.
-- **Effects:** select a clip and press **Add effect** in *Effect Controls*. *Hold Frames* (animation on twos), *Squash & Stretch*, *Shake*, *Colour*, *Tint* (hit flashes, night), *Blur*, *Outline*, *Drop Shadow*, *Iris* (the closing circle; put it on the top clip). Every number can have keys; **fx** switches an effect off. They are always applied in this order, one of each per clip.
-- **Renders kit:** a folder with the finished videos and a `renders.json`. It is made the first time you open Montage: next to the saved project (`<name> Renders`), or in `SpatulaData/Renders` while the project is unsaved.
-- **Files:** pictures and sounds are stored in the `.spat`; movies are linked by path (up to 1 GB when a project is opened again).
-- **Formats:** MP4 / MOV (H.264), WebM; PNG, JPG, WebP; WAV, MP3, OGG. Renders are WebM, or MP4 where the computer can encode it. Changing the speed also changes the pitch.
-- **Exports:** the montage is not exported to Godot, Unreal or Blender.
+- **Keyframes** for position, size, rotation, opacity, volume and every effect.
+- **Cartoon effects:** Hold Frames (animation on twos), Squash & Stretch, Shake, Tint, Outline, Drop Shadow, Blur, Colour, and the Iris that closes a cartoon.
+- **Edit in Pan:** open a sound in Pan, and the clip updates by itself when you export it.
+- **Renders kit:** finished videos stay together in a folder beside your project.
 
-## Edit in Pan
+| | Works |
+|---|---|
+| Movies | MP4 and MOV (H.264), WebM |
+| Pictures and sounds | PNG, JPG, WebP · WAV, MP3, OGG |
+| Characters | `.skit`, `.sanim`, and any rigged character of the project |
+| Renders | WebM, and MP4 where the computer can encode it |
 
-The button works when Pan is installed and has been started once.
+The montage itself is not exported to Godot, Unreal or Blender. Render it as a video and use that.
 
-1. **Edit in Pan** opens the clip in Pan as a small project, trimmed as in the montage.
-2. In Pan press **Ctrl+E** and save the WAV in the folder that Montage shows, with the suggested name.
-3. The clip updates by itself after every export. Turn that off to use **Re-sync** by hand. The Pan project stays editable, and **Edit in Pan** opens the same one again.
+## Install
 
-Saving in Pan is not enough: only Pan can play its effects, so Montage needs the exported WAV. Pan's export normalizes the volume unless you turn that off in its Export window.
+1. In Spatula open **Preferences ▸ Plug-ins** and pick **Montage** from *Official plug-ins*. You can also install `spatula-montage.zip` there.
+2. Switch it on and reload Spatula.
+3. Open the **Montage** tab.
+
+Press <kbd>F1</kbd> there for the manual, or hover over any control and choose **Open in docs ›**.
 
 ## For developers
 
-`host.js` is the only file that imports Spatula's internal modules (the documented plug-in API has no workspaces or rendering). It checks them at start and stops with a message if they changed. That is also why the plug-in is GPL (see `PLUGIN-EXCEPTION.md` in kitchen-suite). The montage is `P.doc.montage`; `model.js` describes it.
+`host.js` is the only file that imports Spatula's internal modules, because the documented plug-in API has no workspaces or rendering. It
+checks them at start and stops with a message if they changed. That is also why the plug-in is GPL. The montage is saved as
+`P.doc.montage`, and `model.js` describes it. The words are in `i18n.js`, in English and Italian.
 
-To publish: put this folder in its own repository (`plugin.json` says `notomm/kitchen-plugin-spatula-montage`), attach the zip to a release, and add an entry to `plugins-registry.json` (docs/PLUGINS.md).
+- Install the folder with *Preferences ▸ Plug-ins ▸ Install*. Installing copies it, so install again after a change.
+- The manual is [`docs/manual.html`](docs/manual.html), with its pictures in `docs/img`. `docs.js` shows it in Spatula's own manual window.
+- How plug-ins work: [docs/PLUGINS.md](https://github.com/notomm/kitchen-suite/blob/main/docs/PLUGINS.md) in kitchen-suite.
+
+## License
+
+Montage is free software under the [GNU General Public License v3.0 or later](LICENSE).
+
+<p align="center"><sub>Made by the Kitchen Suite contributors.</sub></p>

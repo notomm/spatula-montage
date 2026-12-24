@@ -34,7 +34,7 @@ export function createMonitor(host, acts) {
 export function drawBar() {
   const m = M(), sel = (o, v, tip, f) => { const s = el(`<select title="${esc(tip)}">${o.map(([k, l]) => `<option value="${k}" ${String(k) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`); s.onchange = () => { f(+s.value); s.blur(); redraw(); }; return s; }, info = root.querySelector('.minfo');
   title.textContent = `${T('program')}: ${H.P.doc?.name || ''}`; tEl = el('<b class="mtc"></b>'); dEl = el('<span class="mtc muted"></span>');
-  info.replaceChildren(tEl, sel([[0, T('fit')], [0.25, '25%'], [0.5, '50%'], [1, '100%'], [2, '200%']], zoom, T('zoom'), (v) => { zoom = v; }), el('<span class="spacer"></span>'), sel([[1, T('q1')], [0.5, '1/2'], [0.25, '1/4']], ST.quality, T('q_tip'), (v) => { ST.quality = v; }), btn('settings', `${T('seq')}: ${m.w} × ${m.h}, ${m.fps} fps`, A.sequence), dEl);
+  info.replaceChildren(tEl, sel([[0, T('fit')], [0.25, '25%'], [0.5, '50%'], [1, '100%'], [2, '200%']], zoom, T('zoom'), (v) => { zoom = v; }), el('<span class="spacer"></span>'), sel([[1, T('q1')], [0.5, '1/2'], [0.25, '1/4']], ST.quality, T('q_tip'), (v) => { ST.quality = v; }), btn('settings', `${T('seq')}: ${m.w} × ${m.h}, ${m.fps} fps`, A.sequence), btn('circle-help', T('manual_tip'), () => A.docs()), dEl);
 }
 let S = 1;
 function paint() {

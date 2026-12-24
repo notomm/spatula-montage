@@ -5,7 +5,7 @@
 // something, activation stops with a clear message.
 export const H = {};
 const FILES = { ui: 'ui.js', icons: 'icons.js', doc: 'core/doc.js', anim: 'core/anim.js', cut: 'core/cutscene.js', layout: 'layout.js', vp: 'viewport.js', kits: 'kits.js', kitpanel: 'kitpanel.js', lips: 'lipsync.js', sheet: 'spritesheet.js', tl: 'timeline.js', video: 'io/render.js', bridge: 'bridge.js' };
-const NEED = { ui: 'toast ask menu menuAt esc safeName fileDialog setSetting SET NATIVE', icons: 'ic', doc: 'P BLOBS on emit checkpoint markDirty obj animByName uniqueAnimName clipsFor is2D', anim: 'ease EASES newId newAnimation', cut: 'cutscenes camAt flatten',
+const NEED = { ui: 'toast ask menu menuAt esc safeName fileDialog openDocs setSetting SET NATIVE', icons: 'ic', doc: 'P BLOBS on emit checkpoint markDirty obj animByName uniqueAnimName clipsFor is2D', anim: 'ease EASES newId newAnimation', cut: 'cutscenes camAt flatten',
   layout: 'EDITORS registerWorkspace registerPanel renderTabs currentWs showPanel', vp: 'VP renderShot worldBox entryOf invalidate', kits: 'characters', kitpanel: 'openKitBytes', lips: 'analyseSimple writeLips lipTarget', sheet: 'subjectBox makeCamera', tl: 'stop', video: 'canMp4', bridge: 'info' };
 export async function loadHost(api) {
   const at = (f) => import(new URL(f, document.baseURI).href), keys = Object.keys(FILES);

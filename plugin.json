@@ -7,7 +7,7 @@
   "license": "GPL-3.0-or-later",
   "main": "main.js",
   "apps": ["spatula"],
-  "repository": "notomm/kitchen-plugin-spatula-montage",
+  "repository": "notomm/spatula-montage",
   "min_app_version": "1.0.0-beta.2",
   "languages": ["en", "it"]
 }
