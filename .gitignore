@@ -1,0 +1,22 @@
+# Built or packed files belong in GitHub Releases, not in Git
+*.zip
+/dist/
+node_modules/
+
+# Python (tools)
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Editors and systems
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

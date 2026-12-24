@@ -5,7 +5,7 @@
   "description": "A Montage workspace for editing videos and cartoons: tracks for footage, pictures, sounds, rigged characters and cutscenes, with trimming, scaling, keyframes and cartoon effects, a local renders kit, and Edit in Pan for sounds. Editor only: Godot, Unreal and Blender exports leave the montage out.",
   "author": "The Kitchen Suite contributors",
   "license": "GPL-3.0-or-later",
-  "main": "main.js",
+  "main": "src/main.js",
   "apps": ["spatula"],
   "repository": "notomm/spatula-montage",
   "min_app_version": "1.0.0-beta.2",

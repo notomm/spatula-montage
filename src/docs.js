@@ -4,7 +4,7 @@
 // A tooltip or panel names its chapter as "<plug-in id>:<chapter>" in data-doc. The program opens its manual window with that name, and
 // this file puts the plug-in's manual in that window instead. The page is handed over as text, with its pictures as blobs, because
 // Spatula does not allow frames from a plug-in's folder.
-const HERE = import.meta.url, at = (p) => new URL('docs/' + p, HERE).href;
+const HERE = import.meta.url, at = (p) => new URL('../docs/' + p, HERE).href;
 let page = null;
 /** manual.html with its pictures and fonts inside it, made once */
 const load = () => (page ||= (async () => {
