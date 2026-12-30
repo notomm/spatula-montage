@@ -18,7 +18,7 @@ Footage, sounds and your own rigged characters on one timeline.
 
 <br>
 
-<img src="docs/img/main.jpg" alt="Montage with a small cartoon">
+<img src="docs/img/preview.webp" alt="Montage: video, titles, sound and characters on one timeline">
 
 </div>
 
@@ -29,6 +29,8 @@ Footage, sounds and your own rigged characters on one timeline.
 > games. The suite is in open beta, so expect rough edges and please [tell us what breaks](https://github.com/notomm/spatula-montage/issues).
 
 ## What it does
+
+<img src="docs/img/main.jpg" alt="Montage with a small cartoon">
 
 <table>
 <tr>
