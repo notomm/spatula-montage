@@ -22,6 +22,11 @@ Footage, sounds and your own rigged characters on one timeline.
 
 </div>
 
+## Video
+
+https://github.com/user-attachments/assets/9d4613cc-ddec-42a6-956d-293dda40a6c2
+
+
 <br>
 
 > [!NOTE]
