@@ -1,0 +1,31 @@
+# Builds spatula-montage.zip and publishes a GitHub Release with the version in plugin/plugin.json.
+# Actions ▸ Release ▸ Run workflow. The notes come from .github/release-notes.md.
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build spatula-montage.zip
+        run: |
+          for f in plugin/src/*.js; do case "$f" in *.min.js) ;; *) node --input-type=module --check < "$f" ;; esac; done
+          mkdir -p dist
+          cp -r LICENSE README.md docs plugin/
+          cd plugin && zip -q -r -X ../dist/spatula-montage.zip LICENSE README.md plugin.json docs src
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(jq -r .version plugin/plugin.json)
+          sha256sum dist/*.zip | tee -a "$GITHUB_STEP_SUMMARY"
+          if gh release view "v$V" > /dev/null 2>&1; then echo "::error::Version $V is already released. Raise it in plugin/plugin.json first."; exit 1; fi
+          gh release create "v$V" dist/spatula-montage.zip --target "$GITHUB_SHA" --title "Spatula Montage $V" --notes-file .github/release-notes.md

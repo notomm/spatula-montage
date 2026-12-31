@@ -75,7 +75,7 @@ Press <kbd>F1</kbd> there for the manual, or hover over any control and choose *
 
 ## For developers
 
-The code is in [`src/`](src). `host.js` is the only file that imports Spatula's internal modules, because the documented plug-in API has no workspaces or rendering. It
+The code is in [`plugin/src/`](plugin/src). `host.js` is the only file that imports Spatula's internal modules, because the documented plug-in API has no workspaces or rendering. It
 checks them at start and stops with a message if they changed. That is also why the plug-in is GPL. The montage is saved as
 `P.doc.montage`, and `model.js` describes it. The words are in `i18n.js`, in English and Italian.
 
